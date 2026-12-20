@@ -1,0 +1,10 @@
+streamlit>=1.50
+pandas>=2.1
+numpy>=1.26
+plotly>=5.20
+matplotlib>=3.8
+openpyxl>=3.1
+reportlab>=4.0
+pytest>=8.0
+# Optional, only used as a cross-check in tests/test_ac3.py:
+# python-constraint>=1.4

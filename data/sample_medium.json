@@ -1,0 +1,941 @@
+{
+  "name": "Sample medium (40 courses)",
+  "grid": {
+    "days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri"
+    ],
+    "periods": [
+      "08:00-09:30",
+      "09:30-11:00",
+      "11:00-12:30",
+      "12:30-14:00",
+      "14:00-15:30",
+      "15:30-17:00"
+    ]
+  },
+  "weights": {
+    "preferred_slots": 3,
+    "section_gaps": 2,
+    "teacher_overload": 5,
+    "section_overload": 3,
+    "late_classes": 1,
+    "uneven_spread": 2,
+    "room_underuse": 1
+  },
+  "teachers": [
+    {
+      "id": "T01",
+      "name": "Dr. Usman Tariq",
+      "max_hours_per_day": 3,
+      "unavailable_slots": [
+        "Tue-3",
+        "Wed-1",
+        "Wed-2",
+        "Wed-3",
+        "Wed-4",
+        "Wed-5",
+        "Wed-6",
+        "Thu-5",
+        "Fri-1",
+        "Fri-2",
+        "Fri-3",
+        "Fri-4",
+        "Fri-5",
+        "Fri-6"
+      ],
+      "preferred_slots": [
+        "Mon-1",
+        "Mon-2",
+        "Mon-3",
+        "Tue-1",
+        "Tue-2",
+        "Thu-1",
+        "Thu-2",
+        "Thu-3"
+      ]
+    },
+    {
+      "id": "T02",
+      "name": "Ms. Hira Saleem",
+      "max_hours_per_day": 4,
+      "unavailable_slots": [
+        "Mon-2",
+        "Wed-2"
+      ],
+      "preferred_slots": [
+        "Mon-1",
+        "Mon-3",
+        "Tue-1",
+        "Tue-2",
+        "Tue-3",
+        "Wed-1",
+        "Wed-3",
+        "Thu-1",
+        "Thu-2",
+        "Thu-3",
+        "Fri-1",
+        "Fri-2",
+        "Fri-3"
+      ]
+    },
+    {
+      "id": "T03",
+      "name": "Mr. Bilal Ahmed",
+      "max_hours_per_day": 3,
+      "unavailable_slots": [
+        "Mon-1",
+        "Tue-1",
+        "Tue-2",
+        "Tue-3",
+        "Tue-4",
+        "Tue-5",
+        "Tue-6",
+        "Wed-1",
+        "Wed-2",
+        "Wed-3",
+        "Wed-4",
+        "Wed-5",
+        "Wed-6",
+        "Fri-2"
+      ],
+      "preferred_slots": [
+        "Mon-2",
+        "Mon-3",
+        "Thu-1",
+        "Thu-2",
+        "Thu-3",
+        "Fri-1",
+        "Fri-3"
+      ]
+    },
+    {
+      "id": "T04",
+      "name": "Dr. Sana Javed",
+      "max_hours_per_day": 4,
+      "unavailable_slots": [
+        "Wed-1",
+        "Wed-6",
+        "Thu-2",
+        "Thu-3",
+        "Thu-4",
+        "Fri-5"
+      ],
+      "preferred_slots": [
+        "Mon-3",
+        "Mon-4",
+        "Mon-5",
+        "Tue-3",
+        "Tue-4",
+        "Tue-5",
+        "Wed-3",
+        "Wed-4",
+        "Wed-5",
+        "Thu-5",
+        "Fri-3",
+        "Fri-4"
+      ]
+    },
+    {
+      "id": "T05",
+      "name": "Mr. Kamran Akhtar",
+      "max_hours_per_day": 4,
+      "unavailable_slots": [
+        "Wed-3",
+        "Fri-1"
+      ],
+      "preferred_slots": [
+        "Mon-3",
+        "Mon-4",
+        "Mon-5",
+        "Tue-3",
+        "Tue-4",
+        "Tue-5",
+        "Wed-4",
+        "Wed-5",
+        "Thu-3",
+        "Thu-4",
+        "Thu-5",
+        "Fri-3",
+        "Fri-4",
+        "Fri-5"
+      ]
+    },
+    {
+      "id": "T06",
+      "name": "Ms. Fatima Noor",
+      "max_hours_per_day": 4,
+      "unavailable_slots": [
+        "Mon-5",
+        "Tue-1",
+        "Fri-6"
+      ],
+      "preferred_slots": [
+        "Mon-1",
+        "Mon-2",
+        "Mon-3",
+        "Tue-2",
+        "Tue-3",
+        "Wed-1",
+        "Wed-2",
+        "Wed-3",
+        "Thu-1",
+        "Thu-2",
+        "Thu-3",
+        "Fri-1",
+        "Fri-2",
+        "Fri-3"
+      ]
+    },
+    {
+      "id": "T07",
+      "name": "Dr. Imran Haider",
+      "max_hours_per_day": 4,
+      "unavailable_slots": [
+        "Wed-1",
+        "Wed-6",
+        "Thu-3",
+        "Thu-6",
+        "Fri-5"
+      ],
+      "preferred_slots": [
+        "Mon-1",
+        "Mon-2",
+        "Mon-3",
+        "Tue-1",
+        "Tue-2",
+        "Tue-3",
+        "Wed-2",
+        "Wed-3",
+        "Thu-1",
+        "Thu-2",
+        "Fri-1",
+        "Fri-2",
+        "Fri-3"
+      ]
+    },
+    {
+      "id": "T08",
+      "name": "Ms. Maryam Iqbal",
+      "max_hours_per_day": 4,
+      "unavailable_slots": [
+        "Mon-1",
+        "Mon-2",
+        "Mon-3",
+        "Mon-4",
+        "Mon-5",
+        "Mon-6",
+        "Tue-1",
+        "Tue-2",
+        "Tue-3",
+        "Tue-4",
+        "Tue-5",
+        "Tue-6",
+        "Wed-2"
+      ],
+      "preferred_slots": [
+        "Wed-1",
+        "Wed-3",
+        "Thu-1",
+        "Thu-2",
+        "Thu-3",
+        "Fri-1",
+        "Fri-2",
+        "Fri-3"
+      ]
+    },
+    {
+      "id": "T09",
+      "name": "Mr. Hamza Sheikh",
+      "max_hours_per_day": 4,
+      "unavailable_slots": [
+        "Mon-3",
+        "Mon-4",
+        "Tue-1",
+        "Wed-5"
+      ],
+      "preferred_slots": [
+        "Mon-1",
+        "Mon-2",
+        "Tue-2",
+        "Tue-3",
+        "Wed-1",
+        "Wed-2",
+        "Wed-3",
+        "Thu-1",
+        "Thu-2",
+        "Thu-3",
+        "Fri-1",
+        "Fri-2",
+        "Fri-3"
+      ]
+    },
+    {
+      "id": "T10",
+      "name": "Dr. Nadia Aslam",
+      "max_hours_per_day": 4,
+      "unavailable_slots": [
+        "Mon-2",
+        "Fri-6"
+      ],
+      "preferred_slots": []
+    },
+    {
+      "id": "T11",
+      "name": "Mr. Faisal Mehmood",
+      "max_hours_per_day": 3,
+      "unavailable_slots": [
+        "Mon-3",
+        "Mon-5",
+        "Wed-3",
+        "Wed-5",
+        "Thu-5",
+        "Fri-1"
+      ],
+      "preferred_slots": [
+        "Mon-4",
+        "Tue-3",
+        "Tue-4",
+        "Tue-5",
+        "Wed-4",
+        "Thu-3",
+        "Thu-4",
+        "Fri-3",
+        "Fri-4",
+        "Fri-5"
+      ]
+    },
+    {
+      "id": "T12",
+      "name": "Ms. Zainab Ali",
+      "max_hours_per_day": 4,
+      "unavailable_slots": [
+        "Mon-2",
+        "Mon-3",
+        "Wed-2",
+        "Wed-4",
+        "Fri-6"
+      ],
+      "preferred_slots": [
+        "Mon-1",
+        "Tue-1",
+        "Tue-2",
+        "Tue-3",
+        "Wed-1",
+        "Wed-3",
+        "Thu-1",
+        "Thu-2",
+        "Thu-3",
+        "Fri-1",
+        "Fri-2",
+        "Fri-3"
+      ]
+    },
+    {
+      "id": "T13",
+      "name": "Dr. Asad Butt",
+      "max_hours_per_day": 4,
+      "unavailable_slots": [
+        "Tue-3",
+        "Wed-1",
+        "Thu-3"
+      ],
+      "preferred_slots": []
+    },
+    {
+      "id": "T14",
+      "name": "Ms. Rabia Anwar",
+      "max_hours_per_day": 4,
+      "unavailable_slots": [
+        "Tue-1",
+        "Tue-2",
+        "Tue-3",
+        "Tue-4",
+        "Tue-5",
+        "Tue-6",
+        "Wed-4",
+        "Thu-1",
+        "Thu-4",
+        "Thu-5",
+        "Fri-1",
+        "Fri-2",
+        "Fri-3",
+        "Fri-4",
+        "Fri-5",
+        "Fri-6"
+      ],
+      "preferred_slots": []
+    },
+    {
+      "id": "V01",
+      "name": "Mr. Arsalan Mirza (Visiting)",
+      "max_hours_per_day": 3,
+      "unavailable_slots": [
+        "Mon-1",
+        "Mon-2",
+        "Mon-3",
+        "Mon-4",
+        "Mon-5",
+        "Mon-6",
+        "Tue-4",
+        "Tue-5",
+        "Tue-6",
+        "Wed-4",
+        "Wed-5",
+        "Wed-6",
+        "Thu-4",
+        "Thu-5",
+        "Thu-6",
+        "Fri-1",
+        "Fri-2",
+        "Fri-3",
+        "Fri-4",
+        "Fri-5",
+        "Fri-6"
+      ],
+      "preferred_slots": [
+        "Tue-1",
+        "Tue-2",
+        "Tue-3",
+        "Wed-1",
+        "Wed-2",
+        "Wed-3",
+        "Thu-1",
+        "Thu-2",
+        "Thu-3"
+      ]
+    },
+    {
+      "id": "V02",
+      "name": "Ms. Huma Siddiqui (Visiting)",
+      "max_hours_per_day": 3,
+      "unavailable_slots": [
+        "Mon-4",
+        "Mon-5",
+        "Mon-6",
+        "Tue-1",
+        "Tue-2",
+        "Tue-3",
+        "Tue-4",
+        "Tue-5",
+        "Tue-6",
+        "Wed-1",
+        "Wed-2",
+        "Wed-3",
+        "Wed-4",
+        "Wed-5",
+        "Wed-6",
+        "Thu-4",
+        "Thu-5",
+        "Thu-6",
+        "Fri-4",
+        "Fri-5",
+        "Fri-6"
+      ],
+      "preferred_slots": [
+        "Mon-1",
+        "Mon-2",
+        "Mon-3",
+        "Thu-1",
+        "Thu-2",
+        "Thu-3",
+        "Fri-1",
+        "Fri-2",
+        "Fri-3"
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "id": "Room-101",
+      "name": "Room-101",
+      "capacity": 40,
+      "type": "lecture"
+    },
+    {
+      "id": "Room-102",
+      "name": "Room-102",
+      "capacity": 45,
+      "type": "lecture"
+    },
+    {
+      "id": "Room-103",
+      "name": "Room-103",
+      "capacity": 50,
+      "type": "lecture"
+    },
+    {
+      "id": "Room-104",
+      "name": "Room-104",
+      "capacity": 50,
+      "type": "lecture"
+    },
+    {
+      "id": "Room-105",
+      "name": "Room-105",
+      "capacity": 55,
+      "type": "lecture"
+    },
+    {
+      "id": "Room-106",
+      "name": "Room-106",
+      "capacity": 60,
+      "type": "lecture"
+    },
+    {
+      "id": "Lab-1",
+      "name": "Lab-1",
+      "capacity": 50,
+      "type": "lab"
+    },
+    {
+      "id": "Lab-2",
+      "name": "Lab-2",
+      "capacity": 60,
+      "type": "lab"
+    },
+    {
+      "id": "Lab-3",
+      "name": "Lab-3",
+      "capacity": 45,
+      "type": "lab"
+    }
+  ],
+  "sections": [
+    {
+      "id": "BSCS2A",
+      "name": "BSCS-2A",
+      "student_count": 50
+    },
+    {
+      "id": "BSCS2B",
+      "name": "BSCS-2B",
+      "student_count": 46
+    },
+    {
+      "id": "BSCS4A",
+      "name": "BSCS-4A",
+      "student_count": 48
+    },
+    {
+      "id": "BSCS4B",
+      "name": "BSCS-4B",
+      "student_count": 42
+    },
+    {
+      "id": "BSCS6A",
+      "name": "BSCS-6A",
+      "student_count": 44
+    },
+    {
+      "id": "BSCS6C",
+      "name": "BSCS-6C",
+      "student_count": 45
+    }
+  ],
+  "courses": [
+    {
+      "id": "BSCS2A-CS-121L",
+      "code": "CS-121L",
+      "title": "OOP Lab",
+      "teacher_id": "T02",
+      "section_id": "BSCS2A",
+      "type": "lab",
+      "sessions_per_week": 1,
+      "duration_slots": 2
+    },
+    {
+      "id": "BSCS2A-EE-127L",
+      "code": "EE-127L",
+      "title": "DLD Lab",
+      "teacher_id": "T12",
+      "section_id": "BSCS2A",
+      "type": "lab",
+      "sessions_per_week": 1,
+      "duration_slots": 2
+    },
+    {
+      "id": "BSCS2A-CS-121",
+      "code": "CS-121",
+      "title": "Object Oriented Programming",
+      "teacher_id": "T13",
+      "section_id": "BSCS2A",
+      "type": "lecture",
+      "sessions_per_week": 2,
+      "duration_slots": 1
+    },
+    {
+      "id": "BSCS2A-CS-123",
+      "code": "CS-123",
+      "title": "Discrete Structures",
+      "teacher_id": "T01",
+      "section_id": "BSCS2A",
+      "type": "lecture",
+      "sessions_per_week": 2,
+      "duration_slots": 1
+    },
+    {
+      "id": "BSCS2A-MT-102",
+      "code": "MT-102",
+      "title": "Calculus & Analytical Geometry",
+      "teacher_id": "T05",
+      "section_id": "BSCS2A",
+      "type": "lecture",
+      "sessions_per_week": 2,
+      "duration_slots": 1
+    },
+    {
+      "id": "BSCS2A-EE-127",
+      "code": "EE-127",
+      "title": "Digital Logic Design",
+      "teacher_id": "T07",
+      "section_id": "BSCS2A",
+      "type": "lecture",
+      "sessions_per_week": 2,
+      "duration_slots": 1
+    },
+    {
+      "id": "BSCS2A-HU-110",
+      "code": "HU-110",
+      "title": "Communication & Presentation Skills",
+      "teacher_id": "V01",
+      "section_id": "BSCS2A",
+      "type": "lecture",
+      "sessions_per_week": 2,
+      "duration_slots": 1
+    },
+    {
+      "id": "BSCS2B-CS-121L",
+      "code": "CS-121L",
+      "title": "OOP Lab",
+      "teacher_id": "T02",
+      "section_id": "BSCS2B",
+      "type": "lab",
+      "sessions_per_week": 1,
+      "duration_slots": 2
+    },
+    {
+      "id": "BSCS2B-EE-127L",
+      "code": "EE-127L",
+      "title": "DLD Lab",
+      "teacher_id": "T12",
+      "section_id": "BSCS2B",
+      "type": "lab",
+      "sessions_per_week": 1,
+      "duration_slots": 2
+    },
+    {
+      "id": "BSCS2B-CS-121",
+      "code": "CS-121",
+      "title": "Object Oriented Programming",
+      "teacher_id": "T08",
+      "section_id": "BSCS2B",
+      "type": "lecture",
+      "sessions_per_week": 2,
+      "duration_slots": 1
+    },
+    {
+      "id": "BSCS2B-CS-123",
+      "code": "CS-123",
+      "title": "Discrete Structures",
+      "teacher_id": "T01",
+      "section_id": "BSCS2B",
+      "type": "lecture",
+      "sessions_per_week": 2,
+      "duration_slots": 1
+    },
+    {
+      "id": "BSCS2B-MT-102",
+      "code": "MT-102",
+      "title": "Calculus & Analytical Geometry",
+      "teacher_id": "T05",
+      "section_id": "BSCS2B",
+      "type": "lecture",
+      "sessions_per_week": 2,
+      "duration_slots": 1
+    },
+    {
+      "id": "BSCS2B-EE-127",
+      "code": "EE-127",
+      "title": "Digital Logic Design",
+      "teacher_id": "T07",
+      "section_id": "BSCS2B",
+      "type": "lecture",
+      "sessions_per_week": 2,
+      "duration_slots": 1
+    },
+    {
+      "id": "BSCS2B-HU-110",
+      "code": "HU-110",
+      "title": "Communication & Presentation Skills",
+      "teacher_id": "V01",
+      "section_id": "BSCS2B",
+      "type": "lecture",
+      "sessions_per_week": 2,
+      "duration_slots": 1
+    },
+    {
+      "id": "BSCS4A-CS-221L",
+      "code": "CS-221L",
+      "title": "Data Structures Lab",
+      "teacher_id": "T06",
+      "section_id": "BSCS4A",
+      "type": "lab",
+      "sessions_per_week": 1,
+      "duration_slots": 2
+    },
+    {
+      "id": "BSCS4A-CS-223L",
+      "code": "CS-223L",
+      "title": "Database Lab",
+      "teacher_id": "T14",
+      "section_id": "BSCS4A",
+      "type": "lab",
+      "sessions_per_week": 1,
+      "duration_slots": 2
+    },
+    {
+      "id": "BSCS4A-CS-221",
+      "code": "CS-221",
+      "title": "Data Structures",
+      "teacher_id": "T10",
+      "section_id": "BSCS4A",
+      "type": "lecture",
+      "sessions_per_week": 2,
+      "duration_slots": 1
+    },
+    {
+      "id": "BSCS4A-CS-223",
+      "code": "CS-223",
+      "title": "Database Systems",
+      "teacher_id": "T04",
+      "section_id": "BSCS4A",
+      "type": "lecture",
+      "sessions_per_week": 2,
+      "duration_slots": 1
+    },
+    {
+      "id": "BSCS4A-CS-225",
+      "code": "CS-225",
+      "title": "Computer Organization & Assembly Language",
+      "teacher_id": "T11",
+      "section_id": "BSCS4A",
+      "type": "lecture",
+      "sessions_per_week": 2,
+      "duration_slots": 1
+    },
+    {
+      "id": "BSCS4A-MT-201",
+      "code": "MT-201",
+      "title": "Linear Algebra",
+      "teacher_id": "T03",
+      "section_id": "BSCS4A",
+      "type": "lecture",
+      "sessions_per_week": 2,
+      "duration_slots": 1
+    },
+    {
+      "id": "BSCS4A-SE-201",
+      "code": "SE-201",
+      "title": "Software Engineering",
+      "teacher_id": "T09",
+      "section_id": "BSCS4A",
+      "type": "lecture",
+      "sessions_per_week": 2,
+      "duration_slots": 1
+    },
+    {
+      "id": "BSCS4B-CS-221L",
+      "code": "CS-221L",
+      "title": "Data Structures Lab",
+      "teacher_id": "T06",
+      "section_id": "BSCS4B",
+      "type": "lab",
+      "sessions_per_week": 1,
+      "duration_slots": 2
+    },
+    {
+      "id": "BSCS4B-CS-223L",
+      "code": "CS-223L",
+      "title": "Database Lab",
+      "teacher_id": "T14",
+      "section_id": "BSCS4B",
+      "type": "lab",
+      "sessions_per_week": 1,
+      "duration_slots": 2
+    },
+    {
+      "id": "BSCS4B-CS-221",
+      "code": "CS-221",
+      "title": "Data Structures",
+      "teacher_id": "T11",
+      "section_id": "BSCS4B",
+      "type": "lecture",
+      "sessions_per_week": 2,
+      "duration_slots": 1
+    },
+    {
+      "id": "BSCS4B-CS-223",
+      "code": "CS-223",
+      "title": "Database Systems",
+      "teacher_id": "T04",
+      "section_id": "BSCS4B",
+      "type": "lecture",
+      "sessions_per_week": 2,
+      "duration_slots": 1
+    },
+    {
+      "id": "BSCS4B-CS-225",
+      "code": "CS-225",
+      "title": "Computer Organization & Assembly Language",
+      "teacher_id": "T11",
+      "section_id": "BSCS4B",
+      "type": "lecture",
+      "sessions_per_week": 2,
+      "duration_slots": 1
+    },
+    {
+      "id": "BSCS4B-MT-201",
+      "code": "MT-201",
+      "title": "Linear Algebra",
+      "teacher_id": "T03",
+      "section_id": "BSCS4B",
+      "type": "lecture",
+      "sessions_per_week": 2,
+      "duration_slots": 1
+    },
+    {
+      "id": "BSCS4B-SE-201",
+      "code": "SE-201",
+      "title": "Software Engineering",
+      "teacher_id": "T13",
+      "section_id": "BSCS4B",
+      "type": "lecture",
+      "sessions_per_week": 2,
+      "duration_slots": 1
+    },
+    {
+      "id": "BSCS6A-CS-351L",
+      "code": "CS-351L",
+      "title": "AI Lab",
+      "teacher_id": "T08",
+      "section_id": "BSCS6A",
+      "type": "lab",
+      "sessions_per_week": 1,
+      "duration_slots": 2
+    },
+    {
+      "id": "BSCS6A-CS-359L",
+      "code": "CS-359L",
+      "title": "Mobile App Dev Lab",
+      "teacher_id": "T10",
+      "section_id": "BSCS6A",
+      "type": "lab",
+      "sessions_per_week": 1,
+      "duration_slots": 2
+    },
+    {
+      "id": "BSCS6A-CS-351",
+      "code": "CS-351",
+      "title": "AI Theory",
+      "teacher_id": "T09",
+      "section_id": "BSCS6A",
+      "type": "lecture",
+      "sessions_per_week": 2,
+      "duration_slots": 1
+    },
+    {
+      "id": "BSCS6A-CS-353",
+      "code": "CS-353",
+      "title": "Design & Analysis of Algorithms",
+      "teacher_id": "T07",
+      "section_id": "BSCS6A",
+      "type": "lecture",
+      "sessions_per_week": 2,
+      "duration_slots": 1
+    },
+    {
+      "id": "BSCS6A-CS-355",
+      "code": "CS-355",
+      "title": "Information Security",
+      "teacher_id": "T12",
+      "section_id": "BSCS6A",
+      "type": "lecture",
+      "sessions_per_week": 2,
+      "duration_slots": 1
+    },
+    {
+      "id": "BSCS6A-MG-301",
+      "code": "MG-301",
+      "title": "Technopreneurship",
+      "teacher_id": "V02",
+      "section_id": "BSCS6A",
+      "type": "lecture",
+      "sessions_per_week": 2,
+      "duration_slots": 1
+    },
+    {
+      "id": "BSCS6C-CS-351L",
+      "code": "CS-351L",
+      "title": "AI Lab",
+      "teacher_id": "T08",
+      "section_id": "BSCS6C",
+      "type": "lab",
+      "sessions_per_week": 1,
+      "duration_slots": 2
+    },
+    {
+      "id": "BSCS6C-CS-359L",
+      "code": "CS-359L",
+      "title": "Mobile App Dev Lab",
+      "teacher_id": "T10",
+      "section_id": "BSCS6C",
+      "type": "lab",
+      "sessions_per_week": 1,
+      "duration_slots": 2
+    },
+    {
+      "id": "BSCS6C-CS-351",
+      "code": "CS-351",
+      "title": "AI Theory",
+      "teacher_id": "T09",
+      "section_id": "BSCS6C",
+      "type": "lecture",
+      "sessions_per_week": 2,
+      "duration_slots": 1
+    },
+    {
+      "id": "BSCS6C-CS-353",
+      "code": "CS-353",
+      "title": "Design & Analysis of Algorithms",
+      "teacher_id": "T07",
+      "section_id": "BSCS6C",
+      "type": "lecture",
+      "sessions_per_week": 2,
+      "duration_slots": 1
+    },
+    {
+      "id": "BSCS6C-CS-355",
+      "code": "CS-355",
+      "title": "Information Security",
+      "teacher_id": "T08",
+      "section_id": "BSCS6C",
+      "type": "lecture",
+      "sessions_per_week": 2,
+      "duration_slots": 1
+    },
+    {
+      "id": "BSCS6C-MG-301",
+      "code": "MG-301",
+      "title": "Technopreneurship",
+      "teacher_id": "V02",
+      "section_id": "BSCS6C",
+      "type": "lecture",
+      "sessions_per_week": 2,
+      "duration_slots": 1
+    }
+  ]
+}

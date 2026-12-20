@@ -1,0 +1,25 @@
+dataset,algorithm,stage,status,time_s,nodes,backtracks,domain_reductions,soft_penalty,hard_violations,start_penalty,improvement_pct
+small,Plain backtracking,CSP,solved,0.003,16,0.0,0.0,25.23,0.0,,
+small,MRV + Degree,CSP,solved,0.033,16,0.0,0.0,23.23,0.0,,
+small,MRV + Degree + FC,CSP,solved,0.002,16,0.0,242.0,23.23,0.0,,
+small,MRV + Degree + LCV + FC,CSP,solved,0.008,16,0.0,185.0,34.96,0.0,,
+small,MRV + Degree + LCV + FC + AC-3,CSP,solved,0.014,16,0.0,185.0,34.96,0.0,,
+small,Full + MAC,CSP,solved,0.019,16,0.0,185.0,34.96,0.0,,
+small,Genetic Algorithm,Optimizer,done,2.676,4231,,,1.96,0.0,23.23,91.6
+small,Simulated Annealing,Optimizer,done,1.776,4001,,,1.96,0.0,23.23,91.6
+medium,Plain backtracking,CSP,solved,0.029,68,0.0,0.0,107.21,0.0,,
+medium,MRV + Degree,CSP,solved,0.978,68,0.0,0.0,144.8,0.0,,
+medium,MRV + Degree + FC,CSP,solved,0.067,68,0.0,2469.0,144.8,0.0,,
+medium,MRV + Degree + LCV + FC,CSP,solved,0.229,68,0.0,2088.0,160.88,0.0,,
+medium,MRV + Degree + LCV + FC + AC-3,CSP,solved,0.246,68,0.0,2088.0,160.88,0.0,,
+medium,Full + MAC,CSP,solved,0.435,68,0.0,2088.0,160.88,0.0,,
+medium,Genetic Algorithm,Optimizer,done,8.811,4231,,,20.33,0.0,144.8,86.0
+medium,Simulated Annealing,Optimizer,done,4.647,3970,,,15.48,0.0,144.8,89.3
+large,Plain backtracking,CSP,timeout,20.0,73910,73899.0,0.0,,,,
+large,MRV + Degree,CSP,solved,10.972,174,0.0,0.0,410.23,0.0,,
+large,MRV + Degree + FC,CSP,solved,0.549,174,0.0,14086.0,410.23,0.0,,
+large,MRV + Degree + LCV + FC,CSP,solved,1.945,174,0.0,13603.0,478.17,0.0,,
+large,MRV + Degree + LCV + FC + AC-3,CSP,solved,2.14,174,0.0,13603.0,478.17,0.0,,
+large,Full + MAC,CSP,solved,3.63,174,0.0,13603.0,478.17,0.0,,
+large,Genetic Algorithm,Optimizer,done,18.928,4231,,,155.42,0.0,410.23,62.1
+large,Simulated Annealing,Optimizer,done,10.238,3904,,,87.53,0.0,410.23,78.7
