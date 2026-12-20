@@ -7,7 +7,7 @@ import streamlit as st
 
 from smartsched.constraints import HARD_CONSTRAINTS
 from smartsched.export import entities
-from smartsched.ui import board, preview_timetable, setup_page
+from smartsched.ui import board, is_student_mode, preview_timetable, setup_page
 
 STEPS = [
     ("Data Input", "Load a sample, upload CSV or JSON, or edit the tables."),
@@ -87,11 +87,13 @@ def home() -> None:
 
 
 STUDENT = "pages/6_Student_View.py"
+ASSISTANT = "pages/7_Assistant.py"
 
-if st.query_params.get("view") == "student":
-    # Read-only link for students and teachers (/?view=student): only the Student View, no admin pages.
-    st.navigation([st.Page(STUDENT, title="My timetable", icon=":material/school:", default=True)],
-                  position="hidden").run()
+if is_student_mode():
+    # Read-only link for students and teachers (/?view=student): no admin pages.
+    st.navigation([st.Page(STUDENT, title="My timetable", icon=":material/school:", default=True),
+                   st.Page(ASSISTANT, title="Ask SmartSched", icon=":material/forum:")],
+                  position="top").run()
 else:
     pages = {
         "Build": [
@@ -102,6 +104,7 @@ else:
             st.Page("pages/4_Timetable_View.py", title="Timetable View", icon=":material/calendar_view_week:"),
             st.Page("pages/5_Benchmark.py", title="Benchmark", icon=":material/leaderboard:"),
         ],
-        "Share": [st.Page(STUDENT, title="Student View", icon=":material/school:")],
+        "Share": [st.Page(STUDENT, title="Student View", icon=":material/school:"),
+                  st.Page(ASSISTANT, title="Assistant", icon=":material/forum:")],
     }
     st.navigation(pages).run()

@@ -34,6 +34,11 @@ python -m smartsched.sample_data  # regenerate data/sample_*.json
 
 To show your group name and members in the sidebar, edit `group.json`.
 
+**Optional: Claude for the Assistant page.** The assistant works offline without any setup. To let Claude
+answer (it understands free-form questions much better), sign in once with the Anthropic CLI, `ant auth login`,
+or set an API key from the Claude Console: `set ANTHROPIC_API_KEY=...` (Windows) / `export ANTHROPIC_API_KEY=...`,
+then restart Streamlit. Calls are billed to that Console account.
+
 ## 2. Using the app
 
 | Page | What you can do |
@@ -44,6 +49,7 @@ To show your group name and members in the sidebar, edit `group.json`.
 | **Timetable View** | A weekly **board** per **section, teacher or room**, where a 2-period lab is one tall block. Pick a class to highlight it and see **why it is there**, or click a cell in the grid tab. A room-utilisation heatmap shows how busy each period is. Export to Excel, PDF or CSV, or save to SQLite. |
 | **Benchmark** | Run every algorithm on the three datasets: key findings (for example, the speed-up of forward checking over plain backtracking), a results table (time, nodes, backtracks, penalty, hard violations) and charts. |
 | **Student View** | The read-only page students and teachers open, with no login. Pick a section (or your name if you are a teacher) to see the week, today's classes, the class happening now and the next one, and download your own PDF. It shows only the timetable the admin **published** from Timetable View. Open it with `http://localhost:8501/?view=student`, which hides every admin page. The link remembers the selection, for example `/?view=student&section=BSCS6C`. |
+| **Assistant** | A chatbot for everyone, in English or Roman Urdu: "BSCS-6C ki aaj ki classes?", "free rooms on Tuesday period 3", "why is CS-351 on Monday?", "MRV kya hai?". Students reach it from the student link (published timetable, read-only); the admin can also ask it to suggest or make clash-free moves. Each answer shows the agent's tool calls. Uses Claude when credentials are set, otherwise an offline rule-based assistant. |
 
 | Generate (options) | Generate (results) |
 |---|---|
@@ -137,6 +143,23 @@ These weights are the defaults and can be edited on the Constraints page.
 - whether the optimizer moved it;
 - its contribution to the soft penalty.
 
+### 4.8 Agents (topic: **intelligent agents**)
+SmartSched is built from three agents. Described with PEAS (Performance, Environment, Actuators, Sensors):
+
+| Agent | Type | Performance measure | Environment | Actuators | Sensors |
+|---|---|---|---|---|---|
+| **Scheduler** (`csp/solver.py`) | Goal-based | Every class placed with 0 hard violations | Teachers, rooms, sections, courses, time grid | Assign / undo a (slot, room) | Domains, constraint graph, propagation results |
+| **Optimizer** (`optimize/`) | Utility-based | Fitness = 1 / (1 + soft penalty) | A clash-free timetable | Relocate / swap moves, crossover | Soft-penalty breakdown |
+| **Assistant** (`assistant/`) | Online: LLM tool-using agent. Offline: simple reflex agent | Correct, grounded answers; never a clash | The timetable and the user's question | Tool calls (lookups; for the admin, clash-free moves) and the reply | The question, the current time, tool results |
+
+The assistant's tools (`assistant/tools.py`) are plain functions over the timetable: schedule lookup, next class,
+free rooms, common free periods, explain a placement, timetable summary, and (admin only) suggest moves / move a class.
+**Online**, Claude (`claude-opus-5-5`, Anthropic Messages API) reads the question, chooses tools, reads their results
+and answers (`assistant/llm.py`); it sees only what the tools return. **Offline**, condition-action rules on
+keywords map the question to the same tools (`assistant/local.py`). `move_class` re-checks every hard
+constraint before changing anything, so neither brain can introduce a clash. The scheduling itself is still done
+by the from-scratch CSP and GA/SA; the LLM is only an interface on top.
+
 ## 5. Results
 
 Produced by `python -m smartsched.benchmark` (raw numbers in [`results/benchmark.csv`](results/benchmark.csv)). Times are in seconds, measured on a laptop with Python 3.13. The CSP time limit is 20 s; GA ran 150 generations with population 30, and SA ran 4000 iterations.
@@ -186,7 +209,7 @@ The **GA measurably reduces the soft penalty** (62–92 %), and neither optimize
 
 ## 6. Testing
 
-`pytest` runs 48 tests (plus 1 optional cross-check that needs `python-constraint`):
+`pytest` runs 70 tests (plus 1 optional cross-check that needs `python-constraint`):
 
 | File | Covers |
 |---|---|
@@ -195,12 +218,15 @@ The **GA measurably reduces the soft penalty** (62–92 %), and neither optimize
 | `test_csp.py` | 0 hard violations on all 3 datasets; every heuristic configuration; "no solution" on an impossible dataset; MRV, degree and LCV behaviour; heuristics beat plain backtracking |
 | `test_genetic.py` | GA and SA never violate hard constraints and never end worse than the CSP; elitism; crossover repair; moves |
 | `test_end_to_end.py` | load → solve → optimise → explain → export (Excel, PDF and CSV files exist); JSON, SQLite and DataFrame round-trips |
+| `test_student_view.py` | publishing round-trip; today's classes; class happening now and the next one (wrapping to next week); one-section PDF |
+| `test_assistant.py` | each assistant tool; `move_class` refuses clashes; editing tools hidden from students; offline intent matching; the Claude tool-use loop and refusals with a fake client (no network) |
 
 ## 7. Project structure
 
 ```
 app.py                     Streamlit entry point (navigation + home page)
 pages/                     1_Data_Input · 2_Constraints · 3_Generate · 4_Timetable_View · 5_Benchmark
+                           6_Student_View (read-only link) · 7_Assistant (chatbot)
 smartsched/
   models.py                dataclasses: Teacher, Room, Section, Course, Session, Slot, Placement, Problem
   loader.py                JSON / CSV / SQLite
@@ -215,6 +241,10 @@ smartsched/
   optimize/genetic.py      Genetic Algorithm
   optimize/annealing.py    Simulated Annealing
   explain.py               "why this slot" explanations
+  agenda.py                today's classes, class now / next (Student View)
+  assistant/tools.py       the assistant's timetable tools (shared by both brains)
+  assistant/llm.py         Claude tool-use agent loop
+  assistant/local.py       offline rule-based assistant
   benchmark.py             algorithm comparison + charts
   export.py                grid views, Excel / PDF / CSV export
   charts.py, ui.py         Streamlit helpers

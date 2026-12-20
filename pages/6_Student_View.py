@@ -14,11 +14,12 @@ import streamlit as st
 from smartsched.agenda import now_and_next, today_items, week_items
 from smartsched.export import course_color, entities, export_pdf
 from smartsched.loader import load_published
-from smartsched.ui import PUBLISHED_PATH, board, page_header, setup_page, student_setup, tint
+from smartsched.ui import PUBLISHED_PATH, board, is_student_mode, page_header, setup_page, student_setup
 
-student_mode = st.query_params.get("view") == "student"
+student_mode = is_student_mode()
 if student_mode:
     student_setup()
+    st.query_params["view"] = "student"
 else:
     setup_page("Student View")
 

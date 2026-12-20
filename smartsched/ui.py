@@ -26,7 +26,7 @@ CSS = """
 <style>
   /* Type: one family (Archivo); width carries the personality.
      Headings run wide, timetable cells run narrow. */
-  .block-container {padding-top: 2.2rem; padding-bottom: 4rem; max-width: 1360px;}
+  .block-container {padding-top: 3rem; padding-bottom: 4rem; max-width: 1360px;}
   h1, h2, h3, h4 {font-stretch: 118%; letter-spacing: -.01em; color: #18233A;}
   h1 {font-weight: 850 !important;}
   h3 {font-weight: 750 !important; margin-top: 1.4rem !important;}
@@ -186,6 +186,13 @@ def setup_page(title: str, icon: str = "🗓️") -> Problem:
     init_state()
     sidebar()
     return st.session_state.problem
+
+
+def is_student_mode() -> bool:
+    """True for the read-only student link (/?view=student). Sticky for the browser session."""
+    if st.query_params.get("view") == "student":
+        st.session_state.student_mode = True
+    return bool(st.session_state.get("student_mode"))
 
 
 def student_setup(title: str = "My timetable") -> None:
