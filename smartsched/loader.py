@@ -254,3 +254,32 @@ def load_timetable_sqlite(path: str | Path, label: str) -> Timetable:
             "SELECT session_id, day, period, room_id FROM timetables WHERE label = ?", (label,)
         ).fetchall()
     return {sid: Placement(int(d), int(p), r) for sid, d, p, r in rows}
+
+
+# --------------------------------------------------------------------------- #
+# Publishing: the timetable students see (read-only Student View)
+# --------------------------------------------------------------------------- #
+def publish_timetable(path: str | Path, problem: Problem, tt: Timetable, label: str) -> dict:
+    """Write the dataset + one timetable to a JSON file that the Student View reads.
+
+    The file is self-contained, so students see exactly what the admin published even if the
+    admin keeps editing data or generating new timetables afterwards.
+    """
+    from datetime import datetime
+
+    meta = {"label": label, "published_at": datetime.now().isoformat(timespec="minutes")}
+    data = {**meta, "problem": problem_to_dict(problem),
+            "timetable": {sid: [p.day, p.period, p.room_id] for sid, p in tt.items()}}
+    Path(path).write_text(json.dumps(data, indent=1), encoding="utf-8")
+    return meta
+
+
+def load_published(path: str | Path) -> tuple[Problem, Timetable, dict] | None:
+    """(problem, timetable, meta) from `publish_timetable`, or None if nothing is published."""
+    p = Path(path)
+    if not p.exists():
+        return None
+    data = json.loads(p.read_text(encoding="utf-8"))
+    problem = problem_from_dict(data["problem"])
+    tt = {sid: Placement(int(d), int(per), room) for sid, (d, per, room) in data["timetable"].items()}
+    return problem, tt, {"label": data.get("label", ""), "published_at": data.get("published_at", "")}

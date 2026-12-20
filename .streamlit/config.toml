@@ -1,10 +1,23 @@
 [theme]
-base = "dark"
-primaryColor = "#7C9CFF"
-backgroundColor = "#0F1117"
-secondaryBackgroundColor = "#1A1D29"
-textColor = "#E6E8EF"
-font = "sans serif"
+base = "light"
+primaryColor = "#2346D3"
+backgroundColor = "#EEF1F5"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#18233A"
+borderColor = "#D5DBE4"
+linkColor = "#2346D3"
+baseRadius = "6px"
+font = "Archivo:https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap"
+headingFont = "Archivo:https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap"
+showWidgetBorder = true
+
+[theme.sidebar]
+backgroundColor = "#18233A"
+secondaryBackgroundColor = "#22304D"
+textColor = "#E4E9F2"
+borderColor = "#2E3D5C"
+primaryColor = "#8FA8FF"
+linkColor = "#B9C8FF"
 
 [server]
 headless = true

@@ -192,8 +192,9 @@ def export_excel(problem: Problem, tt: Timetable, path: str | Path | None = None
 # PDF
 # --------------------------------------------------------------------------- #
 def export_pdf(problem: Problem, tt: Timetable, path: str | Path | None = None,
-               views: tuple[str, ...] = ("section",), title: str = "SmartSched AI Timetable") -> bytes:
-    """One landscape page per entity with a colour-coded weekly grid."""
+               views: tuple[str, ...] = ("section",), title: str = "SmartSched AI Timetable",
+               only: str | None = None) -> bytes:
+    """One landscape page per entity with a colour-coded weekly grid (`only`: a single entity id)."""
     from reportlab.lib import colors
     from reportlab.lib.pagesizes import A4, landscape
     from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
@@ -212,6 +213,8 @@ def export_pdf(problem: Problem, tt: Timetable, path: str | Path | None = None,
     first = True
     for view in views:
         for eid, name in entities(problem, view):
+            if only is not None and eid != only:
+                continue
             if not first:
                 story.append(PageBreak())
             first = False

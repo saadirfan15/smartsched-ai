@@ -40,9 +40,10 @@ To show your group name and members in the sidebar, edit `group.json`.
 |---|---|
 | **Data Input** | Load the small / medium / large sample, upload JSON or CSVs, edit teachers / rooms / sections / courses in tables, change the time grid, save to and load from SQLite. |
 | **Constraints** | See every hard constraint and how it is enforced, edit soft-constraint weights, mark each teacher's **unavailable** (hard) and **preferred** (soft) slots on a grid. |
-| **Generate** | Turn MRV, degree, LCV, forward checking, AC-3 and MAC on or off; choose GA, SA or both and their parameters; watch the progress bar; see CSP statistics, optimizer results, convergence charts and the penalty breakdown. |
-| **Timetable View** | Colour-coded weekly grid per **section, teacher or room**. **Click any cell** to see why it is there. Export to Excel, PDF or CSV, or save to SQLite. |
-| **Benchmark** | Run every algorithm on the three datasets: a results table (time, nodes, backtracks, penalty, hard violations) and charts. |
+| **Generate** | Turn MRV, degree, LCV, forward checking, AC-3 and MAC on or off; choose GA, SA or both and their parameters; watch the progress bar; see CSP statistics, optimizer results, convergence charts, the penalty breakdown and the final board. |
+| **Timetable View** | A weekly **board** per **section, teacher or room**, where a 2-period lab is one tall block. Pick a class to highlight it and see **why it is there**, or click a cell in the grid tab. A room-utilisation heatmap shows how busy each period is. Export to Excel, PDF or CSV, or save to SQLite. |
+| **Benchmark** | Run every algorithm on the three datasets: key findings (for example, the speed-up of forward checking over plain backtracking), a results table (time, nodes, backtracks, penalty, hard violations) and charts. |
+| **Student View** | The read-only page students and teachers open, with no login. Pick a section (or your name if you are a teacher) to see the week, today's classes, the class happening now and the next one, and download your own PDF. It shows only the timetable the admin **published** from Timetable View. Open it with `http://localhost:8501/?view=student`, which hides every admin page. The link remembers the selection, for example `/?view=student&section=BSCS6C`. |
 
 | Generate (options) | Generate (results) |
 |---|---|

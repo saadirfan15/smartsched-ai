@@ -4,13 +4,28 @@ from __future__ import annotations
 import pandas as pd
 import plotly.graph_objects as go
 
-COLORS = ["#7C9CFF", "#F2A541", "#59C3A0", "#E8677A", "#B48EF0", "#5BC0EB"]
+# Royal-blue ink first, then distinct hues that stay readable on white.
+COLORS = ["#2346D3", "#E0A31A", "#1E8E5A", "#C2413B", "#7B5EA7", "#2A9DBF"]
+INK, MUTED, RULE = "#18233A", "#5B6782", "#E3E8EF"
+FONT = "Archivo, system-ui, sans-serif"
+
+
+def style(fig: go.Figure, title: str, x: str, y: str, height: int = 380) -> go.Figure:
+    """House style shared by every chart: white card, ruled grid, ink text."""
+    fig.update_layout(
+        title=dict(text=title, font=dict(size=17, color=INK, family=FONT, weight=800), x=0, xanchor="left"),
+        xaxis_title=x, yaxis_title=y, height=height, margin=dict(l=10, r=10, t=56, b=10),
+        paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF", font=dict(family=FONT, color=MUTED, size=13),
+        legend=dict(orientation="h", yanchor="bottom", y=1.0, x=0, font=dict(color=INK)),
+        hoverlabel=dict(font=dict(family=FONT)),
+    )
+    fig.update_xaxes(gridcolor=RULE, zerolinecolor=RULE, linecolor="#C9D1DD")
+    fig.update_yaxes(gridcolor=RULE, zerolinecolor=RULE, linecolor="#C9D1DD")
+    return fig
 
 
 def _layout(fig: go.Figure, title: str, x: str, y: str) -> go.Figure:
-    fig.update_layout(title=title, xaxis_title=x, yaxis_title=y, height=380, margin=dict(l=10, r=10, t=50, b=10),
-                      legend=dict(orientation="h", yanchor="bottom", y=1.0, x=0))
-    return fig
+    return style(fig, title, x, y)
 
 
 def ga_convergence(histories: dict[str, pd.DataFrame], metric: str = "penalty") -> go.Figure:

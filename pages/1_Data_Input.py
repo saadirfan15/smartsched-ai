@@ -9,10 +9,10 @@ from smartsched.loader import (
     read_csv_entity, save_sqlite,
 )
 from smartsched.models import SESSION_TYPES, TimeGrid
-from smartsched.ui import DATA_DIR, DB_PATH, SAMPLES, set_problem, setup_page
+from smartsched.ui import DATA_DIR, DB_PATH, SAMPLES, set_problem, page_header, setup_page
 
 problem = setup_page("Data Input", "📥")
-st.title("📥 Data Input")
+page_header("Data Input", "The teachers, rooms, sections and courses the timetable is built from.")
 
 # --------------------------------------------------------------------------- #
 # Sources

@@ -7,10 +7,11 @@ from smartsched.constraints import check_hard, soft_penalty
 from smartsched.csp.solver import BacktrackingSolver, SolverConfig
 from smartsched.csp.variables import CSPModel
 from smartsched.optimize import GAConfig, SAConfig, genetic_algorithm, simulated_annealing
-from smartsched.ui import setup_page, soft_table
+from smartsched.export import entities
+from smartsched.ui import board, page_header, setup_page, soft_table
 
 problem = setup_page("Generate", "⚡")
-st.title("⚡ Generate timetable")
+page_header("Generate", "Find a clash-free week with CSP search, then improve it with a Genetic Algorithm or Simulated Annealing.")
 st.caption(f"Dataset: **{st.session_state.dataset_label}**: {len(problem.sessions)} sessions to place in "
            f"{problem.grid.n_slots} slots × {len(problem.rooms)} rooms.")
 
@@ -53,7 +54,7 @@ with right.container(border=True):
         iters = s3.number_input("Iterations", 10, 100_000, 4000, step=500)
         st.caption(f"Final temperature ≈ {t0 * alpha ** iters:.4g}")
 
-clicked = st.button("🚀 Generate", type="primary", width="stretch")
+clicked = st.button("Generate timetable", type="primary", width="stretch", icon=":material/bolt:")
 
 if clicked:
     cfg = SolverConfig(use_mrv=use_mrv, use_degree=use_degree, use_lcv=use_lcv, forward_checking=fc,
@@ -101,7 +102,7 @@ if clicked:
 # --------------------------------------------------------------------------- #
 result = st.session_state.csp_result
 if result is None:
-    st.info("Configure the options and press **Generate**.")
+    st.info("Choose the options above, then press Generate timetable.")
     st.stop()
 
 st.markdown("### Stage 1 results: CSP")
@@ -109,7 +110,7 @@ st.caption(f"Configuration: {result.config.label()}")
 s = result.stats
 m = st.columns(6)
 m[0].metric("Status", s.status.replace("_", " ").title())
-m[1].metric("Time", f"{s.time_s:.3f} s")
+m[1].metric("Time", f"{s.time_s:.2f} s")
 m[2].metric("Nodes expanded", f"{s.nodes_expanded:,}")
 m[3].metric("Backtracks", f"{s.backtracks:,}")
 m[4].metric("Domain reductions", f"{s.domain_reductions:,}")
@@ -125,7 +126,7 @@ if not result.solved:
 
 hv = check_hard(problem, result.timetable)
 csp_pen = soft_penalty(problem, result.timetable).total
-st.success(f"Clash-free timetable found: {len(hv)} hard violations · soft penalty {csp_pen:g}")
+st.success(f"Clash-free timetable found: {len(hv)} hard violations, soft penalty {csp_pen:g}.")
 
 opt = st.session_state.opt_results
 if opt:
@@ -135,13 +136,13 @@ if opt:
         with col.container(border=True):
             st.markdown(f"**{name}**")
             a, b, c = st.columns(3)
-            a.metric("Penalty", f"{r.final_penalty:g}", f"{r.final_penalty - r.initial_penalty:+.1f}", delta_color="inverse")
-            b.metric("Improvement", f"{r.improvement_pct:.1f}%")
+            a.metric("Penalty", f"{r.final_penalty:.1f}", f"{r.final_penalty - r.initial_penalty:+.1f}", delta_color="inverse")
+            b.metric("Improved", f"{r.improvement_pct:.0f}%")
             c.metric("Time", f"{r.time_s:.1f} s")
-            st.caption(f"{r.evaluations:,} fitness evaluations · hard violations: "
+            st.caption(f"{r.evaluations:,} fitness evaluations, hard violations: "
                        f"{len(check_hard(problem, r.timetable))}")
-    st.success(f"Final timetable: **{st.session_state.final_label}**, penalty {csp_pen:g} → "
-               f"{soft_penalty(problem, st.session_state.final_tt).total:g}")
+    st.success(f"Final timetable: **{st.session_state.final_label}**, penalty {csp_pen:.1f} → "
+               f"{soft_penalty(problem, st.session_state.final_tt).total:.1f}")
 
     ch1, ch2 = st.columns(2)
     if "Genetic Algorithm" in opt:
@@ -156,4 +157,9 @@ if opt:
     tts = {"CSP": result.timetable, **{k: v.timetable for k, v in opt.items()}}
     st.dataframe(soft_table(problem, tts), width="stretch")
 
-st.page_link("pages/4_Timetable_View.py", label="View the timetable →", icon="🗓️")
+st.markdown("### Final timetable")
+final_tt = st.session_state.final_tt if st.session_state.final_tt is not None else result.timetable
+secs = entities(problem, "section")
+sec = st.selectbox("Section", [k for k, _ in secs], format_func=dict(secs).get, key="gen_section")
+board(problem, final_tt, "section", sec, reveal=True)
+st.page_link("pages/4_Timetable_View.py", label="Open it in Timetable View", icon=":material/calendar_view_week:")

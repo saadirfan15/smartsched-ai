@@ -6,3 +6,4 @@ venv/
 *.egg-info/
 data/smartsched.db
 .DS_Store
+data/published.json

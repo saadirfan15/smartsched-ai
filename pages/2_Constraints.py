@@ -4,10 +4,10 @@ import streamlit as st
 
 from smartsched.constraints import HARD_CONSTRAINTS, MAX_SESSIONS_PER_DAY, UNDERUSE_RATIO, soft_penalty
 from smartsched.models import DEFAULT_WEIGHTS, SOFT_LABELS, Slot
-from smartsched.ui import clear_results, setup_page
+from smartsched.ui import clear_results, page_header, setup_page
 
 problem = setup_page("Constraints", "⚖️")
-st.title("⚖️ Constraints")
+page_header("Constraints", "Rules that can never break, preferences that cost points, and when each teacher can teach.")
 
 # --------------------------------------------------------------------------- #
 st.markdown("### Hard constraints")
