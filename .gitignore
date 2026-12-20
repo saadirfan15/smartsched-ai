@@ -7,3 +7,11 @@ venv/
 data/smartsched.db
 .DS_Store
 data/published.json
+
+# presentation / document files (keep local, never push)
+*.docx
+*.pptx
+docs/SmartSched_AI_Explained.pdf
+docs/screenshots/assistant.jpg
+docs/screenshots/assistant_steps.jpg
+docs/screenshots/student_view.jpg
